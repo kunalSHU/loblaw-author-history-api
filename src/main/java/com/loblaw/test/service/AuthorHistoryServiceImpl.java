@@ -34,7 +34,7 @@ public class AuthorHistoryServiceImpl implements AuthorHistoryService {
 
         if (userData.isArray()) {
             for (JsonNode item : userData) {
-                String about = item.get("about").asString();
+                String about = item.path("about").asString();
                 if (about != null && !about.isBlank()) {
                     history.add(about);
                 }
@@ -58,14 +58,14 @@ public class AuthorHistoryServiceImpl implements AuthorHistoryService {
                 return List.of();
             }
 
-            totalPages = articlesResult.get("total_pages").asInt(1);
+            totalPages = articlesResult.path("total_pages").asInt(1);
 
             JsonNode articlesData = articlesResult.path("data");
 
             if (articlesData.isArray()) {
                 for (JsonNode item : articlesData) {
-                    String title = item.get("title").asString();
-                    String storyTitle = item.get("story_title").asString();
+                    String title = item.path("title").asString();
+                    String storyTitle = item.path("story_title").asString();
 
                     if (title != null && !title.isBlank()) {
                         history.add(title);
