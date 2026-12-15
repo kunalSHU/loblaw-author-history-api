@@ -24,7 +24,6 @@ public class AuthorHistoryServiceImpl implements AuthorHistoryService {
                 .uri("/api/article_users?username={name}", name)
                 .retrieve()
                 .body(JsonNode.class);
-        System.out.println(result);
 
         if (result == null) {
             log.error("Could not get user data for author: {}", name);
@@ -60,8 +59,6 @@ public class AuthorHistoryServiceImpl implements AuthorHistoryService {
             }
 
             totalPages = articlesResult.get("total_pages").asInt(1);
-
-            System.out.println(articlesResult);
 
             JsonNode articlesData = articlesResult.path("data");
 
