@@ -24,8 +24,22 @@ Given an author's username, the service:
 - Maven installed (or use the included Maven Wrapper `./mvnw`)
 - Internet access to reach `https://jsonmock.hackerrank.com`
 
-### Run the Application
-1. Clone the repository:
-   ```bash
-   git clone <your-github-repository-url>
-   cd <your-project-directory>
+
+## Known Limitations
+RestClient uses default settings without explicit connect/read timeouts, retries, or circuit breaking for calls to jsonmock.hackerrank.com.
+
+Downstream errors currently log a message and return an empty list rather than returning structured error responses or preserving partial page results.
+
+The endpoint ({author}/history) is exposed without API versioning or dedicated global exception-handling middleware.
+
+## AI Tools Used
+Used AI assistance (such as Cursor / Gemini) to help scaffold boilerplate, refine pagination and null-handling logic, and review code structure, with all changes reviewed and verified manually.
+
+## Running the Application
+
+Start the service (runs on port `8080` by default):
+
+```bash
+./mvnw spring-boot:run
+
+curl -i "http://localhost:8080/<author>/history"
